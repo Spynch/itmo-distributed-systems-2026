@@ -1,0 +1,52 @@
+services:
+  controller:
+    image: itmo-udp-lab:local
+    build: .
+    pull_policy: build
+    command: ["python", "lab.py", "serve"]
+    environment:
+      LAB_NET: "${LAB_NET:-172.30.64.0/22}"
+      LAB_STATIC_ARP: "${LAB_STATIC_ARP:-1}"
+    volumes:
+      - ./results:/results
+    networks: [lab]
+
+  node:
+    image: itmo-udp-lab:local
+    pull_policy: never
+    command: ["python", "lab.py", "node"]
+    depends_on: [controller]
+    cap_add: [NET_ADMIN]
+    environment:
+      LAB_STATIC_ARP: "${LAB_STATIC_ARP:-1}"
+    networks: [lab]
+
+  prometheus:
+    image: prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    pull_policy: missing
+    depends_on: [controller]
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks: [lab, monitoring]
+
+  grafana:
+    image: grafana/grafana@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+    pull_policy: missing
+    depends_on: [prometheus]
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards:ro
+    networks: [monitoring]
+
+networks:
+  lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "${LAB_NET:-172.30.64.0/22}"
+  monitoring:
+    driver: bridge

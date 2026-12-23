@@ -1,0 +1,111 @@
+{
+  "description": "Основная матрица из 11 сценариев исследования UDP-рассылок (раздел 6 ТЗ: 11 × 7 алгоритмов × 30 повторов = 2310 прогонов).",
+  "defaults": {
+    "nodes": 101,
+    "groups": "native",
+    "algorithms": [
+      "singlecast",
+      "multicast",
+      "broadcast",
+      "push",
+      "pull",
+      "push_pull",
+      "broadcast_pull"
+    ],
+    "fanout": 3,
+    "interval_ms": 100,
+    "group_size": 10,
+    "delay_ms": 0,
+    "seconds": 3,
+    "repeat": 30,
+    "seed": 42
+  },
+  "quick": {
+    "description": "Короткий smoke-режим (2 сценария × 1 повтор = 14 прогонов, ~28 с) для быстрой проверки стенда.",
+    "scenarios": [
+      "baseline",
+      "loss_10_down_10"
+    ],
+    "repeat": 1,
+    "seconds": 2
+  },
+  "scenarios": [
+    {
+      "name": "baseline",
+      "category": "baseline",
+      "description": "Базовый сценарий без потерь и отключений",
+      "loss": 0.0,
+      "down": 0
+    },
+    {
+      "name": "loss_05",
+      "category": "loss",
+      "description": "Потери пакетов 5%, без отключений",
+      "loss": 0.05,
+      "down": 0
+    },
+    {
+      "name": "loss_10",
+      "category": "loss",
+      "description": "Потери пакетов 10%, без отключений",
+      "loss": 0.1,
+      "down": 0
+    },
+    {
+      "name": "loss_20",
+      "category": "loss",
+      "description": "Потери пакетов 20%, без отключений",
+      "loss": 0.2,
+      "down": 0
+    },
+    {
+      "name": "loss_30",
+      "category": "loss",
+      "description": "Потери пакетов 30%, без отключений",
+      "loss": 0.3,
+      "down": 0
+    },
+    {
+      "name": "down_05",
+      "category": "down",
+      "description": "5 отключённых получателей, без потерь",
+      "loss": 0.0,
+      "down": 5
+    },
+    {
+      "name": "down_10",
+      "category": "down",
+      "description": "10 отключённых получателей, без потерь",
+      "loss": 0.0,
+      "down": 10
+    },
+    {
+      "name": "down_20",
+      "category": "down",
+      "description": "20 отключённых получателей, без потерь",
+      "loss": 0.0,
+      "down": 20
+    },
+    {
+      "name": "down_30",
+      "category": "down",
+      "description": "30 отключённых получателей, без потерь",
+      "loss": 0.0,
+      "down": 30
+    },
+    {
+      "name": "loss_10_down_10",
+      "category": "combined",
+      "description": "Совместный отказ: потери 10% и 10 отключённых получателей",
+      "loss": 0.1,
+      "down": 10
+    },
+    {
+      "name": "loss_20_down_20",
+      "category": "combined",
+      "description": "Совместный отказ: потери 20% и 20 отключённых получателей",
+      "loss": 0.2,
+      "down": 20
+    }
+  ]
+}

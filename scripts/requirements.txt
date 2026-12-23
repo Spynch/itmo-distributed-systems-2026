@@ -1,0 +1,3 @@
+# Zero external packages are required.
+# scripts/matrix.py and scripts/plot.py use the Python 3.12+ standard library only
+# (direct SVG generation, CSV/JSON/JSONL parsing, statistics).

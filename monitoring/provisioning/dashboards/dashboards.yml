@@ -1,0 +1,14 @@
+apiVersion: 1
+
+providers:
+  - name: "UDP Lab Dashboards"
+    orgId: 1
+    folder: "UDP Lab"
+    type: file
+    disableDeletion: false
+    editable: true
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false
